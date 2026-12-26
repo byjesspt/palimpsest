@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Palimpsest — Pintura sonora e memória",
+  "short_name": "Palimpsest",
+  "description": "Uma obra generativa que conserva, transforma e esquece a própria história.",
+  "lang": "pt-PT",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#181918",
+  "theme_color": "#181918",
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}

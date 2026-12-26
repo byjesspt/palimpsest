@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palimpsest — pintura sonora e memória</title>
+<meta name="theme-color" content="#181918">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="description" content="Uma obra generativa que conserva, transforma e esquece a própria história.">
+<link rel="stylesheet" href="style.css?v=8e">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><h1>Palimpsest<span>.</span></h1><p>Jéssica Peixoto · Pintura sonora e memória</p></div>
+  <div class="head-actions"><button id="info" class="quiet" aria-label="Sobre o projeto">Sobre</button><button id="presentation" class="quiet present"><span class="fullscreen-icon">⛶</span> Projeção</button></div>
+</header>
+<main class="layout">
+  <section class="workspace" aria-label="Tela generativa">
+    <div class="workbar"><div class="status"><span id="statusDot"></span><span id="status">A evoluir</span><span class="time" id="time">00:00</span></div><div class="views" role="group" aria-label="Vista"><button class="view active" data-view="art">Obra</button><button class="view" data-view="field">Vestígios</button></div><button id="play" class="quiet playback"><span id="playIcon">Ⅱ</span> <span id="playText">Pausar evolução</span></button></div>
+    <section class="soundbar" aria-label="Entrada sonora">
+      <div class="sound-left"><span class="source-caption">Entrada sonora</span><div class="source-actions"><button id="autonomous" class="selected-source">Autónomo</button><button id="mic" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg> Microfone</button><button id="audioFileButton">Ficheiro</button><input id="audioFile" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a,.flac" hidden></div></div>
+      <div class="sound-right"><span id="sourceStatus" aria-live="polite">Sem entrada sonora</span><div class="meter" role="meter" aria-label="Intensidade sonora" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><div id="meterFill"></div></div><label class="sensitivity"><span>Sensibilidade</span><input id="sensitivity" aria-label="Sensibilidade sonora" type="range" min="0" max="100" value="82"></label></div>
+      <div class="signal-profile" aria-label="Resposta visual por região sonora"><div><span>Graves</span><div class="band"><i id="bandLow"></i></div></div><div><span>Médios</span><div class="band"><i id="bandMid"></i></div></div><div><span>Agudos</span><div class="band"><i id="bandHigh"></i></div></div><div><span>Ataque</span><div class="band attack"><i id="bandAttack"></i></div></div></div>
+      <div class="sound-diagnostics"><span id="audioHelp">Seleciona Microfone ou Ficheiro áudio para reagir ao som.</span><span id="signalReadout" aria-label="Nível de entrada e tempo de reação">— dB · 0 s</span><button id="resumeAudio" hidden>Ativar áudio</button><button id="copySite" hidden>Copiar endereço</button></div><audio id="audioPlayer" controls hidden preload="metadata"></audio>
+    </section>
+    <div class="art-wrap" id="artWrap">
+      <canvas id="canvas" width="1440" height="960" aria-label="Pintura generativa em transformação. Clique ou arraste para inscrever uma marca."></canvas>
+      <button id="closeProjection" aria-label="Sair da projeção">×</button>
+      <div class="canvas-hint" id="hint">Arrasta sobre a tela para intervir na pintura.</div>
+    </div>
+    <div class="memory-operation memory-strip"><div class="memory-readout"><span id="memoryPhase">Inscrição</span><div class="phase-progress"><div id="phaseFill"></div></div><p id="phaseDetail">O gesto atravessa a tela e deixa tinta e vestígios.</p></div><div class="memory-buttons"><button id="erode">Erodir</button><button id="recall">Recordar</button></div></div>
+    <div id="memoryLegend" class="memory-legend" hidden><span><i class="legend-active"></i> Gesto presente</span><span><i class="legend-old"></i> Vestígio guardado</span><span><i class="legend-echo"></i> Memória recuperada</span><span><i class="legend-erode"></i> Erosão</span></div><div class="under"><div><span class="tiny-dot"></span><span id="activity">A matéria começa a formar-se.</span></div><button id="saveImg" class="quiet">Exportar imagem</button></div>
+  </section>
+  <aside class="panel">
+    <section class="panel-head"><h2>Memória</h2><p>Escolhe um estrato para o erodir ou recordar. Cada miniatura contém tinta realmente inscrita na tela.</p></section>
+    <section class="metrics" aria-label="Estado da memória"><div><span>Estratos</span><strong id="visible">0</strong></div><div><span>Erodidos</span><strong id="latent">0</strong></div><div><span>Esquecidos</span><strong id="lost">0</strong></div></section>
+    <section class="memory-bank" aria-label="Estratos recuperáveis"><div id="memoryLedger" class="memory-ledger"></div></section>
+    <section id="memoryComparison" class="memory-comparison" hidden><h3>Memória em foco</h3><p id="memoryMeta" class="memory-meta"></p><div class="comparison-grid"><figure><canvas id="memoryBefore" width="180" height="110" aria-label="O estrato original isolado da pintura"></canvas><figcaption>Original</figcaption></figure><figure><canvas id="memoryNow" width="180" height="110" aria-label="O estrato transformado, isolado da pintura"></canvas><figcaption>Transformação</figcaption></figure></div><p id="memoryCaption"></p></section>
+    <details class="atelier"><summary>Atelier <span>Matéria e comportamento</span></summary>
+    <section class="controls">
+      <label class="control"><span>Retenção <output id="out-retention">76%</output></span><input id="retention" type="range" min="0" max="100" value="76"><small>Quanto tempo um gesto permanece recuperável.</small></label>
+      <label class="control"><span>Transformação <output id="out-mutation">34%</output></span><input id="mutation" type="range" min="0" max="100" value="34"><small>Quanto do gesto se altera ao regressar.</small></label>
+      <label class="control"><span>Densidade <output id="out-density">52%</output></span><input id="density" type="range" min="0" max="100" value="52"><small>Pressão, massa de pigmento e humidade.</small></label>
+    </section>
+    <label class="control"><span>Deslocação sonora <output id="out-reactivity">90%</output></span><input id="reactivity" type="range" min="0" max="100" value="90"><small>Intensidade com que o som move a tinta já inscrita.</small></label>
+    <label class="control pigment-control"><span>Pigmento vermelho <output id="out-red">27%</output></span><input id="red" type="range" min="0" max="100" value="27"><small>Presença de vermelho na pintura.</small></label>
+    <section class="gesture"><h3>Matéria</h3><div class="choices" role="group" aria-label="Tipo de matéria"><button class="choice selected" data-mode="auto">Automática</button><button class="choice" data-mode="brush">Gesto</button><button class="choice" data-mode="impact">Impacto</button><button class="choice" data-mode="scrape">Raspagem</button><button class="choice" data-mode="wash">Aguada</button><button class="choice" data-mode="fracture">Fissura</button><button class="choice" data-mode="threads">Filamento</button></div></section>
+    </details>
+    <section class="actions"><div class="action-grid"><button id="inscribe">Inscrever</button><button id="reset">Recomeçar</button><button id="blank" class="blank">Tela em branco</button></div></section>
+    <div class="record-row"><button id="record" class="quiet"><span class="rec-dot"></span> Gravar evolução</button><span id="recordStatus" aria-live="polite"></span></div>
+    <div class="app-actions" id="appActions"><button id="installApp" type="button">Instalar aplicação</button><a id="downloadApp" href="https://github.com/byjesspt/palimpsest/raw/refs/heads/main/downloads/Palimpsest.zip" download="Palimpsest.zip">Descarregar ZIP</a></div>
+    <details class="notes"><summary>Como funciona</summary><p>Os graves dilatam a tinta; os médios arrastam-na e os agudos quebram os contornos. Os ataques deslocam pigmento já existente. No silêncio, um estrato pode perder matéria. Quando o som regressa, a tinta guardada pode reaparecer no lugar da memória. Em Vestígios, escolhe um percurso, ou seleciona uma miniatura. No modo autónomo, a obra simula uma sequência de estímulos sem gerar som. Em Tela em branco, não há gestos iniciais.</p></details>
+  </aside>
+</main>
+
+<dialog id="about"><div class="dialog-body"><button id="closeInfo" class="quiet close" aria-label="Fechar">×</button><div class="eyebrow">PALIMPSEST</div><h2>Pode uma imagem esquecer a sua forma sem esquecer que existiu?</h2><p>Uma experiência de investigação artística sobre a inscrição, a persistência, a transformação e o esquecimento. A matéria visual conserva uma história que condiciona aquilo que nasce a seguir. A entrada sonora analisa o som localmente, sem o gravar ou modificar.</p><p>A tela é uma pintura procedimental contínua. A intensidade sonora desloca e expande a tinta, o silêncio desgasta o pigmento e o regresso do som chama de volta um gesto anterior. Cada estrato contém o pigmento realmente inscrito, que pode regressar sem recuperar integralmente a sua forma. A composição procura um equilíbrio entre acumulação e espaço vazio. Nenhuma imagem pré-renderizada é usada.</p><button class="primary" id="closeInfo2">Voltar à obra</button></div></dialog>
+<dialog id="installHelp"><div class="dialog-body"><button id="closeInstall" class="quiet close" aria-label="Fechar">×</button><h2>Instalar Palimpsest</h2><p>No Android ou computador, abre a aplicação no Chrome ou Edge e escolhe <strong>Instalar aplicação</strong> ou <strong>Adicionar ao ecrã principal</strong> no menu do navegador.</p><p>No iPhone, abre no Safari e escolhe <strong>Partilhar → Adicionar ao ecrã principal</strong>. A primeira visita deve ser feita online.</p><button id="closeInstall2" class="primary">Voltar à obra</button></div></dialog>
+<div id="toast" role="status"></div>
+<script src="sonic-matter.js?v=8d"></script>
+<script src="app.js?v=8d"></script>
+<script src="pwa.js"></script>
+</body></html>
