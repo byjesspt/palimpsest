@@ -2,56 +2,131 @@
 
 **Pintura sonora e memória — Jéssica Peixoto**
 
-Palimpsest é uma obra interativa de arte generativa sobre a inscrição, transformação, persistência e esquecimento. A pintura conserva os vestígios da sua história: o som modifica a matéria que já está na tela, enquanto o silêncio permite a erosão e a memória pode recuperar pigmento anteriormente inscrito.
+*Arte generativa interativa · Investigação artística · 2026*
 
-## [ABRIR A APLICAÇÃO](https://byjesspt.github.io/palimpsest/)
+**[ABRIR A APLICAÇÃO](https://byjesspt.github.io/palimpsest/)** · [Descarregar Palimpsest (ZIP)](https://github.com/byjesspt/palimpsest/raw/refs/heads/main/downloads/Palimpsest.zip)
 
-[Descarregar a aplicação — Palimpsest.zip](https://github.com/byjesspt/palimpsest/raw/refs/heads/main/downloads/Palimpsest.zip)
+![Pintura generativa com pigmento negro e vermelho disperso sobre uma superfície clara](docs/obra.jpg)
 
-A aplicação é inteiramente executada no navegador. Não necessita de servidor de aplicação, API, conta ou instalação de dependências.
+## Conceito
 
-### Através do GitHub Pages
+**Pode uma imagem esquecer a sua forma sem esquecer que existiu?**
 
-No repositório, em **Settings → Pages**, escolhe **Deploy from a branch**, a branch principal e a pasta **/ (root)**. O GitHub disponibiliza um endereço HTTPS para abrir e partilhar a obra. As permissões de microfone são concedidas no próprio navegador.
+Palimpsest é uma obra interativa que investiga a relação entre som, matéria visual e memória. O título evoca um palimpsesto: uma superfície que, depois de apagada e novamente inscrita, conserva vestígios da sua história.
 
-### Em instalação local
+A obra transpõe esse princípio para a pintura digital. O som não determina apenas o aparecimento de novos traços: intervém sobre o pigmento que já ocupa a tela, deslocando-o, dilatando-o e alterando a sua forma. O silêncio também participa na composição, permitindo que a matéria assente e que certos gestos se desgastem.
 
-Descarrega e extrai o ZIP acima. Com Python 3, na pasta extraída:
+A pintura funciona como uma superfície em constante transformação. Cada inscrição condiciona as seguintes; um gesto perdido pode regressar sem recuperar integralmente a sua forma original. O resultado não é uma imagem final predefinida, mas um processo de acumulação, transformação e esquecimento.
+
+## O som como matéria
+
+O motor visual interpreta características do sinal acústico em tempo real. Em vez de representar uma onda sonora ou ilustrar uma música, a obra traduz essas características em comportamentos materiais.
+
+| Característica sonora | Comportamento visual |
+| --- | --- |
+| **Intensidade** | Altera a energia do movimento e a pressão dos gestos. |
+| **Graves** | Expandem e dilatam o pigmento em áreas mais amplas. |
+| **Médios** | Arrastam e deformam a tinta através de correntes visuais. |
+| **Agudos** | Introduzem pequenas oscilações e irregularidades nos contornos. |
+| **Ataques** | Produzem impulsos que deslocam o pigmento existente. |
+| **Silêncio** | Permite o assentamento da matéria e pode desencadear erosão. |
+
+A linguagem visual combina a textura do papel, marcas negras, pigmento vermelho e espaço negativo. A tinta é criada procedimentalmente, sem imagens pré-renderizadas utilizadas como matéria da pintura.
+
+## Uma pintura com memória
+
+A memória não é apenas um rasto que desaparece com o tempo. O sistema guarda estratos de pigmento efetivamente inscritos na tela e permite transformá-los individualmente.
+
+- **Inscrição:** novos gestos passam a integrar a história da composição.
+- **Erosão:** um estrato perde parte do pigmento, preservando vestígios.
+- **Evocação:** a matéria guardada pode regressar de forma incompleta ou transformada, sobre a pintura existente.
+- **Esquecimento:** quando um estrato deixa de ser recuperável, pode subsistir apenas pigmento residual na superfície.
+
+A vista **Vestígios** revela os percursos da matéria, tornando visível o que a pintura acumula e perde. As miniaturas permitem escolher um estrato e comparar o seu estado original com a transformação.
+
+![Vista Vestígios da mesma pintura, com percursos dos gestos e um estrato selecionado a vermelho](docs/vestigios.jpg)
+
+*Registos da mesma composição após cerca de 14,5 segundos de evolução autónoma, produzidos pelo motor original com a alternativa Canvas 2D. São exemplos de saída generativa, não elementos gráficos estáticos usados para construir a pintura.*
+
+## Experimentar
+
+1. Abre a [aplicação](https://byjesspt.github.io/palimpsest/) e experimenta o modo **Autónomo**, que simula estímulos sem gerar som.
+2. Escolhe **Microfone** para a pintura responder ao ambiente, à voz ou a um instrumento. Permite o acesso ao microfone e ajusta a sensibilidade.
+3. Em alternativa, seleciona um **Ficheiro** de áudio para explorar a resposta a material sonoro local.
+4. Alterna entre **Obra** e **Vestígios**. Seleciona uma memória e usa **Erodir** ou **Recordar** para observar como a matéria se transforma.
+5. Arrasta o dedo ou o cursor sobre a tela para acrescentar um gesto. Usa **Tela em branco** para iniciar uma composição sem gestos iniciais.
+6. Abre **Atelier** para ajustar as propriedades da matéria ou **Projeção** para observar apenas a pintura.
+
+### Atelier
+
+É possível intervir no comportamento da obra através de cinco parâmetros:
+
+- **Retenção:** duração durante a qual um gesto pode permanecer recuperável;
+- **Transformação:** grau de alteração da matéria evocada;
+- **Densidade:** massa, pressão e comportamento do pigmento;
+- **Deslocação sonora:** intensidade da deformação da tinta pelo som;
+- **Pigmento vermelho:** presença cromática na composição.
+
+Estão disponíveis diferentes tipos de matéria: gesto, impacto, raspagem, aguada, fissura, filamento e seleção automática.
+
+### Registar a obra
+
+- **Exportar imagem:** guarda a composição em PNG.
+- **Gravar evolução:** exporta a evolução visual em WebM ou MP4, consoante o suporte do navegador; não inclui áudio.
+- **Projeção:** oculta a interface para privilegiar a observação da obra.
+
+A memória existe apenas durante a sessão. Exporta os resultados antes de reiniciar ou fechar a aplicação.
+
+## Contextos de criação e apresentação
+
+Palimpsest foi desenvolvido como uma experiência de investigação artística digital. Entre as possibilidades de desenvolvimento e apresentação encontram-se:
+
+- instalações interativas em que a presença sonora do público transforma a obra;
+- performances experimentais com voz, percussão e outros instrumentos;
+- projeções de pintura generativa em diálogo com o silêncio e a duração;
+- práticas laboratoriais de composição audiovisual e investigação sobre memória.
+
+Estes são contextos possíveis de utilização, não um registo de exposições ou performances já realizadas.
+
+## Instalação e funcionamento
+
+A aplicação é executada inteiramente no navegador, sem conta, servidor de aplicação ou dependências externas.
+
+### Aplicação web
+
+Abre o [endereço do GitHub Pages](https://byjesspt.github.io/palimpsest/) diretamente no navegador. No Chrome ou Edge, utiliza **Instalar aplicação** ou **Adicionar ao ecrã principal**, quando disponível. No iPhone, utiliza o menu **Partilhar → Adicionar ao ecrã principal** do Safari.
+
+Após o primeiro carregamento online bem-sucedido e a ativação do service worker, os recursos da obra podem ser utilizados offline. A instalação e certas funcionalidades dependem do navegador e do dispositivo.
+
+### Execução local
+
+[Descarrega o ZIP](https://github.com/byjesspt/palimpsest/raw/refs/heads/main/downloads/Palimpsest.zip), extrai os ficheiros e, na pasta que contém `index.html`, inicia um servidor estático com Python 3:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Abre `http://localhost:8000`. A ligação local ou HTTPS é importante para a captura do microfone e a instalação da app. Abrir diretamente index.html pode limitar essas funções.
+Abre `http://localhost:8000`. Utiliza HTTPS ou localhost para permitir o acesso ao microfone e as funcionalidades PWA. Abrir diretamente o ficheiro HTML pode impedir essas funções.
 
-### Instalar no telemóvel ou computador
+### Estrutura técnica
 
-No Chrome/Edge, abre o endereço HTTPS da aplicação e escolhe **Instalar aplicação** ou **Adicionar ao ecrã principal** no menu do navegador, se disponível. No Safari do iPhone, usa **Partilhar → Adicionar ao ecrã principal**. Após o primeiro carregamento online bem-sucedido e a ativação do service worker, os recursos da obra podem ser usados offline.
+| Ficheiro | Função |
+| --- | --- |
+| `index.html` | Interface e entrada da aplicação. |
+| `style.css` | Identidade visual e layout responsivo. |
+| `app.js` | Análise acústica, pintura procedimental, estratos de memória, interação e exportação. |
+| `sonic-matter.js` | Campo de deslocamento do pigmento com WebGL e alternativa Canvas 2D. |
+| `manifest.webmanifest`, `pwa.js`, `sw.js`, `icons/` | Instalação PWA e cache offline. |
+| `tests/audio.test.cjs` | Testes numéricos de análise do sinal e resposta material. |
+| `docs/` | Registos visuais para documentação do projeto. |
 
-## Utilização
+**Privacidade:** o microfone e os ficheiros de áudio são analisados localmente através da Web Audio API. A aplicação não envia esses dados para servidores externos, não grava o som captado pelo microfone e não utiliza telemetria.
 
-- **Autónomo:** demonstração silenciosa, com uma sequência de estímulos simulados.
-- **Microfone:** a pintura responde à intensidade, espectro e ataques percussivos do som captado.
-- **Ficheiro:** analisa áudio selecionado localmente; o ficheiro não é enviado para um servidor.
-- **Erodir / Recordar:** trabalha com estratos efetivamente inscritos na pintura. A vista Vestígios e as miniaturas permitem selecionar uma memória.
-- **Atelier:** configura a retenção, transformação, densidade, resposta sonora, pigmento vermelho e matéria.
-- **Projeção:** apresenta somente a tela; Exportar imagem e Gravar evolução guardam o resultado visual (a gravação não inclui som).
-- **Tela em branco:** inicia uma nova superfície e limpa a memória da sessão. As memórias existem durante a sessão; exporta a obra antes de reiniciar ou fechar.
+Para republicar no GitHub Pages, mantém os ficheiros na raiz, incluindo `.nojekyll` e `icons/`, e configura **Settings → Pages → Deploy from a branch → main → / (root)**. Em futuras atualizações, mantém a versão da cache e os recursos do service worker sincronizados.
 
-O microfone e os ficheiros áudio são processados localmente através da Web Audio API. Não existem serviços de terceiros, telemetria, uploads ou áudio gerado pela aplicação.
+### Testes
 
-## Estrutura
-
-- `index.html` — interface.
-- `style.css` — identidade visual e layout responsivo.
-- `app.js` — análise sonora, pintura, memória e exportação.
-- `sonic-matter.js` — deformação contínua do pigmento, com WebGL e alternativa Canvas 2D.
-- `manifest.webmanifest`, `pwa.js`, `sw.js`, `icons/` — instalação e cache offline.
-- `tests/audio.test.cjs` — testes da análise de sinal e da resposta material.
-
-## Testes
-
-Requer Node.js, sem dependências adicionais:
+Com Node.js, sem instalação de dependências adicionais:
 
 ```bash
 node --check app.js
@@ -61,6 +136,26 @@ node --check sw.js
 node --test tests/audio.test.cjs
 ```
 
-Os testes usam sinais sintéticos numéricos; a resposta artística em performance, as permissões e o microfone devem ser validados no equipamento real.
+Os testes utilizam sinais numéricos sintéticos. Não substituem a avaliação artística, a verificação de permissões e os ensaios com microfone e equipamentos reais.
 
-© Jéssica Peixoto, 2026. Todos os direitos reservados. A disponibilização pública do código não constitui uma autorização de reutilização ou redistribuição.
+## Sobre a autora
+
+**Jéssica Peixoto** · Percussionista e artista, com formação em criação artística contemporânea.
+
+Palimpsest cruza a experiência musical com a criação visual generativa, tomando o som como agente de transformação e a memória como princípio de composição.
+
+Projeto relacionado: [Rhythmic Geometry — Polirritmia, síntese sonora e geometria generativa](https://github.com/byjesspt/rhythmic-geometry), que investiga as relações entre estrutura rítmica, tempo e forma.
+
+## English summary
+
+**Palimpsest — Sound painting and memory** is an interactive generative artwork by Jéssica Peixoto. It explores inscription, persistence, transformation and forgetting through a continuously evolving digital painting. Live sound and audio files influence the displacement of existing pigment; silence allows erosion, while stored layers can return in altered form. A dedicated trace view makes the history of the painting accessible, allowing participants to erode and recall specific marks.
+
+Developed with JavaScript, the Web Audio API, Canvas 2D and WebGL, the work runs locally in the browser. It can be explored as an interactive digital artwork or as a basis for audiovisual performance and installation.
+
+## Autoria e direitos de utilização
+
+**© 2026 Jéssica Peixoto. Todos os direitos reservados / All rights reserved.**
+
+A obra é disponibilizada publicamente para consulta, experimentação pessoal e documentação do projeto. A publicação do código não constitui uma licença de código aberto nem uma autorização geral de reprodução, adaptação, redistribuição, exploração comercial ou apresentação pública.
+
+Para reutilizar a obra, o código ou os registos visuais, ou para propostas de colaboração e exposição, solicita autorização prévia à autora, sem prejuízo dos direitos garantidos pela legislação aplicável e pelos termos da plataforma.
