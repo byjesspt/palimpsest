@@ -1,5 +1,5 @@
 "use strict";
-const CACHE = "palimpsest-8e-v2";
+const CACHE = "palimpsest-8e-v3-jess";
 const SCOPE = self.registration.scope;
 const ASSETS = ["./", "./index.html", "./style.css?v=8e", "./sonic-matter.js?v=8d", "./app.js?v=8d", "./pwa.js", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"].map(p => new URL(p,SCOPE).href);
 const allowed = new Set(ASSETS);

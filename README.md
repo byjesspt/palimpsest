@@ -1,6 +1,6 @@
 # Palimpsest
 
-**Pintura sonora e memória — Jéssica Peixoto**
+**Pintura sonora e memória — Jess**
 
 *Arte generativa interativa · Investigação artística · 2026*
 
@@ -140,7 +140,7 @@ Os testes utilizam sinais numéricos sintéticos. Não substituem a avaliação 
 
 ## Sobre a autora
 
-**Jéssica Peixoto** · Percussionista e artista, com formação em criação artística contemporânea.
+**Jess** · Percussionista e artista, com formação em criação artística contemporânea.
 
 Palimpsest cruza a experiência musical com a criação visual generativa, tomando o som como agente de transformação e a memória como princípio de composição.
 
@@ -148,13 +148,13 @@ Projeto relacionado: [Rhythmic Geometry — Polirritmia, síntese sonora e geome
 
 ## English summary
 
-**Palimpsest — Sound painting and memory** is an interactive generative artwork by Jéssica Peixoto. It explores inscription, persistence, transformation and forgetting through a continuously evolving digital painting. Live sound and audio files influence the displacement of existing pigment; silence allows erosion, while stored layers can return in altered form. A dedicated trace view makes the history of the painting accessible, allowing participants to erode and recall specific marks.
+**Palimpsest — Sound painting and memory** is an interactive generative artwork by Jess. It explores inscription, persistence, transformation and forgetting through a continuously evolving digital painting. Live sound and audio files influence the displacement of existing pigment; silence allows erosion, while stored layers can return in altered form. A dedicated trace view makes the history of the painting accessible, allowing participants to erode and recall specific marks.
 
 Developed with JavaScript, the Web Audio API, Canvas 2D and WebGL, the work runs locally in the browser. It can be explored as an interactive digital artwork or as a basis for audiovisual performance and installation.
 
 ## Autoria e direitos de utilização
 
-**© 2026 Jéssica Peixoto. Todos os direitos reservados / All rights reserved.**
+**© 2026 Jess. Todos os direitos reservados / All rights reserved.**
 
 A obra é disponibilizada publicamente para consulta, experimentação pessoal e documentação do projeto. A publicação do código não constitui uma licença de código aberto nem uma autorização geral de reprodução, adaptação, redistribuição, exploração comercial ou apresentação pública.
 
